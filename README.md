@@ -111,8 +111,14 @@ cmake --build --preset release
 
 More detail is in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) and [`NEW_VST_DESIGN.md`](NEW_VST_DESIGN.md).
 
-## Credits and licence
+## Licence
 
-Built from the [Pamplejuce](https://github.com/sudara/pamplejuce) template, with [JUCE](https://juce.com), [Catch2](https://github.com/catchorg/Catch2), [React](https://react.dev) and [Vite](https://vite.dev).
+Copyright (C) 2026 Ankit Jangra.
 
-The template is MIT licensed (see [`LICENSE`](LICENSE)). JUCE is available under the AGPLv3 or a commercial licence, so check which applies before you distribute binaries or sell this plugin.
+**Ankits VST1 is free software under the [GNU Affero General Public License, version 3](LICENSE) (AGPLv3).** You may use, study, change and share it under those terms. If you distribute it or a modified version, you must also make the complete source code available under the same licence. The source for every release is in this repository, at the release's tag.
+
+It is licensed this way because it is built with [JUCE](https://juce.com), which is available under the AGPLv3 or a paid commercial licence. This project uses JUCE under the AGPLv3.
+
+### Credits
+
+Built from the [Pamplejuce](https://github.com/sudara/pamplejuce) template (MIT), with [JUCE](https://juce.com), [Catch2](https://github.com/catchorg/Catch2), [React](https://react.dev) and [Vite](https://vite.dev). The licences of these and the other parts are listed in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
