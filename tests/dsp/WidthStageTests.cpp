@@ -23,8 +23,8 @@ TEST_CASE ("WidthStage", "[width][dsp]")
     {
         const auto block = run (100.0f);
 
-        CHECK (block.getSample (0, 0) == 0.8f);
-        CHECK (block.getSample (1, 0) == 0.2f);
+        CHECK (juce::exactlyEqual (block.getSample (0, 0), 0.8f));
+        CHECK (juce::exactlyEqual (block.getSample (1, 0), 0.2f));
     }
 
     SECTION ("0 % makes both channels the same (mono)")

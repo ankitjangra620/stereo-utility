@@ -5,12 +5,15 @@
 namespace
 {
     // Only Debug builds may load a page from a dev server. A shipped plugin never does.
+    // This must be #if, not a plain if: JUCE defines JUCE_DEBUG only in Debug builds, so in a
+    // Release build the name does not exist and the code would not compile.
     juce::String getDevServerUrl()
     {
-        if (JUCE_DEBUG)
-            return juce::SystemStats::getEnvironmentVariable ("PAMPLEJUCE_UI_URL", {});
-        else
-            return {};
+       #if JUCE_DEBUG
+        return juce::SystemStats::getEnvironmentVariable ("PAMPLEJUCE_UI_URL", {});
+       #else
+        return {};
+       #endif
     }
 
     // Called by the page as haptic("generic" | "alignment" | "levelChange").

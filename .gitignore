@@ -31,3 +31,7 @@ packaging/Output/*
 # Web UI (see ui/): dependencies and the build that gets embedded in the plugin
 ui/node_modules
 assets/ui
+
+# Release build and the release files made from it (see packaging/make_release.sh)
+Builds-release/
+release/
