@@ -1,57 +1,118 @@
-![PAMPLEJUCE](assets/images/pamplejuce.png)
-[![](https://github.com/sudara/pamplejuce/actions/workflows/build_and_test.yml/badge.svg)](https://github.com/sudara/pamplejuce/actions)
+# Ankits VST1
 
-Pamplejuce is a ~~template~~ lifestyle for creating and building JUCE plugins in 2026.
+A stereo utility plugin for your DAW. Five controls on one panel: **gain, balance, width, polarity and mute**, with a stereo-image display and a live level meter.
 
-Out-of-the-box, it:
+**Formats:** VST3, AU, CLAP and a Standalone app. **Platform:** macOS (Apple Silicon and Intel). **Version:** 0.1.0, a first beta.
 
-1. Runs C++23
-2. Uses JUCE 9.x as a git submodule (tracking develop).
-3. Uses CPM for dependency management.
-3. Relies on CMake 3.25 and higher for cross-platform building.
-4. Has [Catch2](https://github.com/catchorg/Catch2) v3.8.1 for the test framework and runner.
-5. Includes a `Tests` target and a `Benchmarks` target with examples to get started quickly.
-6. Has [Melatonin Inspector](https://github.com/sudara/melatonin_inspector) installed as a JUCE module to help relieve headaches when building plugin UI.
+## Features
 
-It also has integration with GitHub Actions, specifically:
+| Control | What it does |
+|---|---|
+| **Gain** | Makes the sound quieter or louder, from silence (the bottom of the range) up to +12 dB. Both channels change by the same amount. |
+| **Balance** | Moves the balance between the left and the right channel. Turning towards one side makes the other side quieter. |
+| **Width** | Sets how wide the stereo picture is. 0 % is mono, 100 % leaves the sound exactly as it is, and 200 % is extra wide. |
+| **Polarity** | Flips the wave of one or both channels upside down: Normal, Left, Right or Both. Useful for fixing phase problems between microphones. |
+| **Mute** | A switch that turns the sound off and back on. It fades in a few milliseconds, so it does not click. |
 
-1. Building and testing cross-platform (linux, macOS, Windows) binaries
-2. Running tests and benchmarks in CI
-3. Running [pluginval](http://github.com/tracktion/pluginval) 1.x against the binaries for plugin validation
-4. Config for [installing Intel IPP](https://www.intel.com/content/www/us/en/developer/tools/oneapi/ipp.html)
-5. [Code signing and notarization on macOS](https://melatonin.dev/blog/how-to-code-sign-and-notarize-macos-audio-plugins-in-ci/)
-6. [Windows code signing via Azure Trusted Signing](https://melatonin.dev/blog/code-signing-on-windows-with-azure-trusted-signing/)
+Also:
 
-It also contains:
+- **Smooth changes.** Every control glides to its new value, so turning a knob does not click.
+- **A stereo-image display** that shows what Balance and Width do, and **a level meter** for the left and right output.
+- **Studio-style knobs.** Drag up or down to turn, hold Shift for fine control, double-click to reset, or use the arrow keys. On a Force Touch trackpad you feel a tap when a knob snaps to its centre position.
+- **Controls the host can see.** Every control is a host parameter, and its value is saved with your project.
 
-1. A `.gitignore` for all platforms.
-2. A `.clang-format` file for keeping code tidy.
-3. A `VERSION` file that will propagate through JUCE and your app.
-4. A ton of useful comments and options around the CMake config.
+## Download
 
-## How does this all work at a high level?
+Get the files from the [Releases page](../../releases). Pick one:
 
-Check out the [official Pamplejuce documentation](https://melatonin.dev/manuals/pamplejuce/how-does-this-all-work/).
+| File | What it is |
+|---|---|
+| `AnkitsVST1-0.1.0-macOS.pkg` | **The installer. Use this one if you are unsure.** It installs VST3, AU, CLAP and the Standalone app. |
+| `AnkitsVST1-0.1.0-macOS-VST3.zip` | The VST3 plugin only (most DAWs) |
+| `AnkitsVST1-0.1.0-macOS-AU.zip` | The AU plugin only (Logic, GarageBand) |
+| `AnkitsVST1-0.1.0-macOS-CLAP.zip` | The CLAP plugin only |
+| `AnkitsVST1-0.1.0-macOS-Standalone.zip` | The Standalone app, which runs without a DAW |
+| `SHA256SUMS.txt` | Checksums, to check that a download is intact |
 
-[![Arc - 2024-10-01 51@2x](https://github.com/user-attachments/assets/01d19d2d-fbac-481f-8cec-e9325b2abe57)](https://melatonin.dev/manuals/pamplejuce/how-does-this-all-work/)
+The files contain code for both Apple Silicon and Intel Macs. They are built to run on macOS 10.14 or newer, but have only been tried on a recent version of macOS.
 
-## Setting up for YOUR project
+## Install
 
-This is a template repo!
+**With the installer:**
 
-That means you can click "[Use this template](https://github.com/sudara/pamplejuce/generate)" here or at the top of the page to get your own copy (not fork) of the repo. Then you can make it private or keep it public, up to you.
+1. Open `AnkitsVST1-0.1.0-macOS.pkg` and follow the steps. You can untick the formats you do not need.
+2. Start your DAW and rescan plugins if it does not find the plugin on its own. It is listed as **Ankits VST1**.
 
-Then check out the [documentation](https://melatonin.dev/manuals/pamplejuce/setting-your-project-up/) so you know what to tweak.
+The installer puts the files here:
 
-**Using an AI coding agent?** The included `CLAUDE.md` / `AGENTS.md` has a first-time setup wizard — just ask your agent to set up the project and it will walk you through naming, CI configuration, and code signing.
+| Format | Location |
+|---|---|
+| VST3 | `/Library/Audio/Plug-Ins/VST3` |
+| AU | `/Library/Audio/Plug-Ins/Components` |
+| CLAP | `/Library/Audio/Plug-Ins/CLAP` |
+| Standalone app | `/Applications` |
 
-> [!NOTE]
-> Tests will immediately run and fail (go red) until you [set up code signing](https://melatonin.dev/manuals/pamplejuce/getting-started/code-signing/).
+**By hand:** unzip the file you want and copy it into the matching folder from the table, or into the same path inside your own `~/Library`.
 
-## Having Issues?
+### macOS will warn about this download
 
-Thanks to everyone who has contributed to the repository. 
+This beta is **not signed or notarized**, so macOS Gatekeeper blocks it the first time. To open it anyway:
 
-This repository covers a _lot_ of ground. JUCE itself has a lot of surface area. It's a group effort to maintain the garden and keep things nice!
+- **The installer:** right-click the `.pkg` and choose **Open**, then confirm. Or open **System Settings → Privacy & Security** and click **Open Anyway**.
+- **A zip you unpacked by hand:** run this once, with the path of the file you unpacked:
 
-If something isn't just working out of the box — *it's probably not just you* — others are running into the problem, too, I promise. Check out [the official docs](https://melatonin.dev/manuals/pamplejuce), then please do [open an issue](https://github.com/sudara/pamplejuce/issues/new)!
+  ```bash
+  xattr -dr com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/Ankits VST1.vst3"
+  ```
+
+### Using the Standalone app
+
+Open **Options → Audio/MIDI Settings** and choose your input and output. macOS asks for microphone permission the first time, because that is how apps get audio input. To process the sound of other apps (a browser, a music player), route it through a loopback device such as [BlackHole](https://github.com/ExistentialAudio/BlackHole) and choose that as the input.
+
+## Status
+
+This is a **first beta**. It is built and tested with automated tests and in the Standalone app. It has **not yet been verified in a range of DAWs**, so please report anything odd.
+
+Known limits:
+
+- macOS only for now. Windows and Linux are not supported yet: nothing has been built or tried there, and there is no download.
+- Not signed or notarized (see above).
+- The manufacturer name and the plugin IDs are still the template's placeholders, and will change before a wider release.
+
+## Build from source
+
+You need CMake 3.25 or newer, Ninja, Node 18 or newer, and Xcode's command line tools.
+
+```bash
+git clone --recurse-submodules https://github.com/ankitjangra620/stereo-utility.git
+cd stereo-utility
+
+cmake --workflow --preset debug      # configure, build and run the tests
+```
+
+CMake also builds the web UI (`ui/`) for you, with `npm`. To make the release files:
+
+```bash
+cmake --preset release               # universal build for Apple Silicon and Intel
+cmake --build --preset release
+./packaging/make_release.sh          # writes the installer and zips to release/
+```
+
+### How it is organised
+
+| Folder | What is in it |
+|---|---|
+| `source/parameters/` | One table describing every parameter: name, range and default |
+| `source/dsp/` | The sound: one small stage per effect, and the chain that runs them in order |
+| `source/editor/` | The web view that shows the interface |
+| `ui/` | The interface, written in React with Vite |
+| `tests/` | Automated tests for each stage, the parameters and the saved state |
+| `packaging/` | Installer resources and the release script |
+
+More detail is in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) and [`NEW_VST_DESIGN.md`](NEW_VST_DESIGN.md).
+
+## Credits and licence
+
+Built from the [Pamplejuce](https://github.com/sudara/pamplejuce) template, with [JUCE](https://juce.com), [Catch2](https://github.com/catchorg/Catch2), [React](https://react.dev) and [Vite](https://vite.dev).
+
+The template is MIT licensed (see [`LICENSE`](LICENSE)). JUCE is available under the AGPLv3 or a commercial licence, so check which applies before you distribute binaries or sell this plugin.
