@@ -78,6 +78,14 @@ juce_add_plugin("${PROJECT_NAME}"
     # On MacOS, plugin is copied to /Users/yourname/Library/Audio/Plug-Ins/
     COPY_PLUGIN_AFTER_BUILD TRUE
 
+    # The editor is a web view (see ui/). On Linux this links WebKitGTK.
+    NEEDS_WEB_BROWSER TRUE
+
+    # macOS gives an app silence from every audio input unless its Info.plist explains why it
+    # wants the microphone. The Standalone app needs this to receive audio at all.
+    MICROPHONE_PERMISSION_ENABLED TRUE
+    MICROPHONE_PERMISSION_TEXT "Pamplejuce Demo needs audio input to process the sound you send it."
+
     # Change me!
     # A four-character plugin id
     # First character MUST be uppercase for AU formats
@@ -115,8 +123,27 @@ pamplejuce_shared_code_defaults()
 file(GLOB_RECURSE SourceFiles CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/source/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/source/*.h")
 target_sources(SharedCode INTERFACE ${SourceFiles})
 
+# Lets any file write #include "dsp/GainStage.h" or #include "parameters/ParameterSpecs.h"
+target_include_directories(SharedCode INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/source")
+
+# Objective-C++ files hold the macOS-only code (trackpad haptics)
+if (APPLE)
+    file(GLOB_RECURSE AppleSourceFiles CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/source/*.mm")
+    target_sources(SharedCode INTERFACE ${AppleSourceFiles})
+endif ()
+
+# Builds the web UI (ui/) with npm, so the plugin always embeds an up-to-date page.
+# Must come before pamplejuce_add_assets(), which looks for the built files in assets/ui.
+include("${CMAKE_CURRENT_SOURCE_DIR}/ui/WebUi.cmake")
+pamplejuce_add_web_ui()
+
 # Adds a BinaryData target for embedding assets into the binary
 pamplejuce_add_assets()
+
+# The UI has to be built before its files are embedded.
+if (TARGET WebUi)
+    add_dependencies(Assets WebUi)
+endif ()
 
 # MacOS only: Cleans up folder and target organization on Xcode.
 pamplejuce_xcode_prettify()
@@ -125,9 +152,13 @@ pamplejuce_xcode_prettify()
 target_compile_definitions(SharedCode
     INTERFACE
 
-    # JUCE_WEB_BROWSER and JUCE_USE_CURL off by default
-    JUCE_WEB_BROWSER=0  # If you set this to 1, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_plugin` call
+    # JUCE_WEB_BROWSER is on because the editor is a web view (`NEEDS_WEB_BROWSER TRUE` above)
+    # JUCE_USE_CURL is off by default
+    JUCE_WEB_BROWSER=1
     JUCE_USE_CURL=0     # If you set this to 1, add `NEEDS_CURL TRUE` to the `juce_add_plugin` call
+
+    # Windows: use the Edge WebView2 backend, loaded at runtime (untested, see the web UI notes)
+    $<$<PLATFORM_ID:Windows>:JUCE_USE_WIN_WEBVIEW2=1>
     JUCE_VST3_CAN_REPLACE_VST2=0
 
     # Uncomment if you are paying for a an Indie/Pro license or releasing under GPLv3
@@ -167,6 +198,9 @@ include(PamplejuceIPP)
 
 # Everything related to the tests target
 pamplejuce_add_tests()
+
+# Lets the tests share helpers: #include <helpers/AudioTestHelpers.h>
+target_include_directories(Tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/tests")
 
 # A separate target for Benchmarks (keeps the Tests target fast)
 pamplejuce_add_benchmarks()

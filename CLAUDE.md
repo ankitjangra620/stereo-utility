@@ -62,7 +62,8 @@ On macOS for universal binary: `-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"`
 
 ## Project Structure
 
-- `source/` - Plugin source code (PluginProcessor, PluginEditor)
+- `source/` - Plugin source code. `parameters/` (the parameter table), `dsp/` (the sound, one stage per effect), `editor/` (the web view). PluginProcessor and PluginEditor only connect them.
+- `ui/` - React + Vite web UI shown in the editor (see Web UI below)
 - `tests/` - Catch2 test files
 - `benchmarks/` - Catch2 benchmark files
 - `cmake/` - CMake modules (Tests.cmake, Benchmarks.cmake, Assets.cmake, etc.)
@@ -70,6 +71,26 @@ On macOS for universal binary: `-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"`
 - `JUCE/` - JUCE framework (git submodule)
 - `assets/` - Binary resources (auto-included via juce_add_binary_data)
 - `packaging/` - Installer resources and scripts
+
+## Web UI
+
+The editor is a web view (`source/PluginEditor.cpp`). The UI is a React + Vite app in `ui/`. Node 18+ is required.
+
+CMake builds the UI for you (`ui/WebUi.cmake`): the first configure runs `npm install` and `npm run build`, and every build after that rebuilds the UI if a file in `ui/` changed, before the plugin embeds it as BinaryData. It needs Node and npm. If npm is missing the plugin still builds, and its editor shows "UI not built". To turn this off, configure with `-DPAMPLEJUCE_BUILD_WEB_UI=OFF` and build the UI yourself.
+
+```bash
+cd ui && npm install      # only needed to work on the UI on its own
+npm run build             # the same build that CMake runs. Writes assets/ui/
+npm run dev               # dev server at http://localhost:5173 (also works in a normal browser tab)
+```
+
+Live reload in the plugin (Debug builds only): start `npm run dev`, then run the Standalone binary directly with
+`PAMPLEJUCE_UI_URL=http://localhost:5173 "Builds/Pamplejuce_artefacts/Debug/Standalone/Pamplejuce Demo.app/Contents/MacOS/Pamplejuce Demo"`.
+Release builds always use the embedded files.
+
+- `assets/ui/` and `ui/node_modules/` are git-ignored build output. If `assets/ui/` is missing the editor shows a "UI not built" page.
+- Every parameter in `source/parameters/ParameterSpecs.h` is exposed to the page by `source/editor/UiBridge.cpp`, under its ID (gain, balance, width, mute, polarity). The React side connects with `useJuceSlider`, `useJuceToggle` and `useJuceComboBox` (in `ui/src/juce/`), and the look and readout of each control is in `ui/src/parameters.ts`.
+- `ui/src/mockJuce.ts` fakes the plugin when the page runs in a plain browser.
 
 ## Architecture
 
