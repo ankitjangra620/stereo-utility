@@ -86,7 +86,7 @@ Each step is one small, finished piece: test first, then the code, then check it
 
 ## Decisions to make
 
-- [ ] Plugin name (currently "Pamplejuce Demo").
+- [x] Plugin name: "Ankits VST1".
 - [ ] Balance law: simple (as above) or constant-power pan.
 - [ ] Should "mono" be its own switch, or is width 0 % enough?
 - [ ] Work on a new branch (suggested name: `stereo-utility`), after committing the web UI work.

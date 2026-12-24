@@ -85,7 +85,7 @@ npm run dev               # dev server at http://localhost:5173 (also works in a
 ```
 
 Live reload in the plugin (Debug builds only): start `npm run dev`, then run the Standalone binary directly with
-`PAMPLEJUCE_UI_URL=http://localhost:5173 "Builds/Pamplejuce_artefacts/Debug/Standalone/Pamplejuce Demo.app/Contents/MacOS/Pamplejuce Demo"`.
+`PAMPLEJUCE_UI_URL=http://localhost:5173 "Builds/AnkitsVST1_artefacts/Debug/Standalone/Ankits VST1.app/Contents/MacOS/Ankits VST1"`.
 Release builds always use the embedded files.
 
 - `assets/ui/` and `ui/node_modules/` are git-ignored build output. If `assets/ui/` is missing the editor shows a "UI not built" page.

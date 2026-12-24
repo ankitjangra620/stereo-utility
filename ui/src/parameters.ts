@@ -5,6 +5,9 @@ import { evenTicks } from "./components/ticks";
 // source/parameters/ParameterIds.h. The ranges, the default values and the names of
 // the choices are not repeated here: the plugin sends them to the page.
 
+// The plugin's name, as shown in the header. Keep it the same as PRODUCT_NAME in CMakeLists.txt.
+export const PLUGIN_NAME = "Ankits VST1";
+
 const MINUS = "\u2212";
 const INFINITY = "\u221E";
 

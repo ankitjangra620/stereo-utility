@@ -5,7 +5,7 @@ import { SelectorControl } from "./controls/SelectorControl";
 import { SwitchControl } from "./controls/SwitchControl";
 import { isBrowserPreview } from "./juce/mockJuce";
 import { useJuceSlider } from "./juce/useJuceSlider";
-import { BALANCE, GAIN, MUTE, POLARITY, WIDTH } from "./parameters";
+import { BALANCE, GAIN, MUTE, PLUGIN_NAME, POLARITY, WIDTH } from "./parameters";
 
 // Two overlapping circles: the left and right channels.
 function Logo() {
@@ -28,7 +28,7 @@ export default function App() {
       <header className="header">
         <div className="brand">
           <Logo />
-          <span className="brand-name">Stereo Utility</span>
+          <span className="brand-name">{PLUGIN_NAME}</span>
         </div>
         <span className="chip">
           <span className="chip-dot" aria-hidden="true" />
